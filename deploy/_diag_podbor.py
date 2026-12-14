@@ -15,9 +15,6 @@ cmds = [
     "curl -sk -o /dev/null -w 'prod_js:%{http_code} size:%{size_download}\\n' https://turbo-podbor.ru/podbor-chat/static/js/main.c3df7bcc.js",
     "curl -sk -o /dev/null -w 'prod_css:%{http_code} size:%{size_download}\\n' https://turbo-podbor.ru/podbor-chat/static/css/main.303c557e.css",
     "curl -sk -o /dev/null -w 'prod_api:%{http_code}\\n' 'https://turbo-podbor.ru/podbor-api/api/hints/?state=start'",
-    "curl -s -o /dev/null -w 'pc_html:%{http_code} size:%{size_download}\\n' http://193.105.37.142:10111/",
-    "curl -s -o /dev/null -w 'pc_js:%{http_code} size:%{size_download}\\n' http://193.105.37.142:10111/static/js/main.c3df7bcc.js",
-    "curl -s -o /dev/null -w 'pc_api:%{http_code}\\n' 'http://193.105.37.142:10112/api/hints/?state=start'",
     "grep -n podbor-chat /opt/turbo-podbor/nginx/nginx.conf | head -20",
     "curl -sk https://turbo-podbor.ru/podbor-chat/ | head -c 500",
 ]

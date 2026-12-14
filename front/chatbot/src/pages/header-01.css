@@ -1,0 +1,14 @@
+
+
+/* Header styles */
+.app-header {
+  background-color: #fff;
+  padding: 10px 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.app-header nav a {
+  color: #007bff;
+  text-decoration: none;
+  font-weight: bold;
+}

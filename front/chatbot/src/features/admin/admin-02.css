@@ -1,0 +1,18 @@
+
+
+/* Admin Panel Styles */
+.admin-panel {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.admin-panel h1 {
+  color: #333;
+  margin-bottom: 30px;
+}
+
+.admin-content {
+  display: flex;
+  gap: 30px;
+}

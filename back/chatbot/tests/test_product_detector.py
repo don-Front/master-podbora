@@ -1,7 +1,7 @@
 from django.test import SimpleTestCase
 
-from api.chatbot_core.chatbot import _has_document_reference
-from api.chatbot_core.product_detector import ProductDetector
+from rag.answer import _has_document_reference
+from rag.product_detector import ProductDetector
 
 
 class _Store:

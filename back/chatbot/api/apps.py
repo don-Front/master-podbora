@@ -13,7 +13,7 @@ class ApiConfig(AppConfig):
             return
 
         def _warmup() -> None:
-            from .pdf_order_analysis import warmup_easyocr_reader
+            from .adapters.ocr import warmup_easyocr_reader
 
             warmup_easyocr_reader()
 

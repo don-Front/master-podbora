@@ -1,0 +1,28 @@
+embeddings:
+  model_name: paraphrase-multilingual-MiniLM-L12-v2
+
+faiss:
+  index_path: data/faiss_index.bin
+  chunks_path: data/chunks.json
+  top_k: 8
+  confidence_threshold: 0.75
+  min_delta: 0.002
+
+reranker:
+  enabled: true
+  model_name: cross-encoder/mmarco-mMiniLMv2-L12-H384-v1
+  candidates: 40
+  timeout_ms: 2500
+
+# Ключ не хранить здесь. Переменная окружения: DEEPSEEK_API_KEY
+llm:
+  base_url: https://api.deepseek.com
+  model: deepseek-chat
+  temperature: 0.2
+  max_tokens: 1024
+  timeout: 90
+
+messages:
+  fallback: >
+    Не удалось подготовить ответ по вашему вопросу.
+    Попробуйте переформулировать его или задать по-другому.

@@ -1,0 +1,10 @@
+
+
+.chat-widget__message--bot .chat-widget__bubble--grand-price {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  width: 100%;
+  max-width: 100%;
+}

@@ -10,7 +10,7 @@ from typing import Dict, FrozenSet, Iterable, List, Optional
 from django.db import transaction
 from django.utils import timezone
 
-from ..chatbot_core.chunk_access import CATALOG_SITE_KEY, chunk_document_key
+from rag.chunk_access import CATALOG_SITE_KEY, chunk_document_key
 from ..models import KnowledgeDocument
 
 logger = logging.getLogger(__name__)

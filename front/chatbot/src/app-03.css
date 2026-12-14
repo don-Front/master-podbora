@@ -1,0 +1,14 @@
+
+
+html.widget-embed.chat-widget--resizing .chat-widget__panel {
+  will-change: width, height;
+}
+
+html.widget-embed.chat-widget--resizing .chat-widget__messages {
+  overflow: hidden;
+}
+
+html.widget-embed.chat-widget--shell-expanded .chat-widget {
+  width: 100% !important;
+  max-width: 100% !important;
+}

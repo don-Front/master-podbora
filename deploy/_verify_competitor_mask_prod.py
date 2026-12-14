@@ -36,4 +36,4 @@ def check(base: str, label: str) -> None:
 
 if __name__ == "__main__":
     check("https://master-turbo-podbor.ru/podbor-api", "prod")
-    check("http://127.0.0.1:10112", "local")
+    check("http://127.0.0.1:8002", "local")

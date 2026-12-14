@@ -7,7 +7,7 @@ import os
 
 from django.conf import settings
 
-from ..hints_tree import get_state
+from ..domain.hints.navigation import get_state
 from ..message_parsers import (
     _handle_order_specs_text_message,
     _is_order_specs_attachment_upload,
@@ -15,7 +15,7 @@ from ..message_parsers import (
 )
 from ..models import Chat
 from ..medium_normalize import MEDIUM_UNSUPPORTED_MESSAGE
-from ..order_specs_helpers import (
+from ..domain.order_specs.order_specs_helpers import (
     ORDER_SPECS_CONFIRM_HINT,
     build_order_specs_preview,
     format_prompt_for_field,
@@ -63,7 +63,7 @@ class OrderSpecsFlowHandler:
                 thanks_template = get_state("order_final").get("bot_message") or ""
                 try:
                     logger.info(
-                        "[Чатбот заказ] Принят файл спецификации (chat_id=%s); OCR/DOCX -> LM Studio",
+                        "[Чатбот заказ] Принят файл спецификации (chat_id=%s); OCR/DOCX -> DeepSeek",
                         chat_id,
                     )
                     from ..services.order_specs_service import order_specs_service
@@ -152,7 +152,7 @@ class OrderSpecsFlowHandler:
                 ctx.next_state = "start"
                 ctx.hint_locked = False
             elif not text:
-                from ..order_specs_text import (
+                from ..domain.order_specs.order_specs_text import (
                     build_order_specs_clarify_preview,
                     format_text_specs_clarification,
                 )

@@ -212,10 +212,6 @@ _DEFAULT_CORS_ORIGINS = [
     "http://www.master-turbo-podbor.ru",
     "https://www.master-turbo-podbor.ru",
     "https://turbo-don.ru",
-    "http://193.105.37.142:10111",
-    "http://193.105.37.142:10112",
-    "http://192.168.5.53:10111",
-    "http://192.168.5.53:10112",
     "http://localhost:3000",
     "http://127.0.0.1:3000",
     "http://localhost:3001",
@@ -250,10 +246,6 @@ _DEFAULT_CSRF_ORIGINS = [
     "https://master-turbo-podbor.ru",
     "http://www.master-turbo-podbor.ru",
     "https://www.master-turbo-podbor.ru",
-    "http://193.105.37.142:10111",
-    "http://193.105.37.142:10112",
-    "http://192.168.5.53:10111",
-    "http://192.168.5.53:10112",
 ]
 _env_csrf = [
     o.strip()

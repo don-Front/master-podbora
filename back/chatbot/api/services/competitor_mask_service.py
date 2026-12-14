@@ -4,10 +4,10 @@ from __future__ import annotations
 
 import logging
 
-from ..competitor_masks import competitor_mask_decoder
-from ..competitor_masks.analog_mapper import ANALOG_INTRO, build_analog_search_specs
-from ..competitor_masks.card_builder import build_competitor_mask_card
-from ..competitor_masks.comparison_builder import build_competitor_comparison_card
+from ..domain.competitors import competitor_mask_decoder
+from ..domain.competitors.analog_mapper import ANALOG_INTRO, build_analog_search_specs
+from ..domain.competitors.card_builder import build_competitor_mask_card
+from ..domain.competitors.comparison_builder import build_competitor_comparison_card
 from .message_flow_context import MessageFlowContext
 
 logger = logging.getLogger(__name__)

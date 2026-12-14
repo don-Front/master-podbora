@@ -29,8 +29,8 @@ if _CHATBOT_DIR not in sys.path:
 
 os.environ.setdefault("DJANGO_SETTINGS_MODULE", "chatbot.settings")
 
-from api.chatbot_core.chatbot import AdvancedChatbot  # noqa: E402
-from api.chatbot_core.llm_client import LLMClient  # noqa: E402
+from rag.answer import AdvancedChatbot  # noqa: E402
+from adapters.llm import LLMClient  # noqa: E402
 from tests.run_rag_benchmark import (  # noqa: E402
     _CONFIG_PATH,
     _chunk_source,

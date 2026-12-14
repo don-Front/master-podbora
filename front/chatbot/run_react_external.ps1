@@ -1,4 +1,4 @@
-# React dev: http://193.105.37.142:10111 (слушает 0.0.0.0:10111, см. .env.development).
+# React dev: http://localhost:3001
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot

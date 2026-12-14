@@ -7,7 +7,7 @@ from api.medium_normalize import (
     normalize_medium_from_user_text,
     try_normalize_medium_value,
 )
-from api.order_specs_helpers import FIELD_PROMPTS, parse_field_value
+from api.domain.order_specs.order_specs_helpers import FIELD_PROMPTS, parse_field_value
 
 
 class MediumNormalizeTests(SimpleTestCase):

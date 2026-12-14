@@ -1,0 +1,28 @@
+
+
+.chat-widget__bubble {
+  border-radius: 16px;
+  padding: 8px 11px;
+  font-size: 13px;
+  line-height: 1.4;
+  word-break: break-word;
+  box-sizing: border-box;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.12);
+}
+
+.chat-widget__message--user .chat-widget__bubble {
+  display: inline-block;
+  vertical-align: top;
+  width: auto;
+  max-width: 100%;
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+}
+
+.chat-widget__message--bot .chat-widget__bubble {
+  display: inline-block;
+  vertical-align: top;
+  width: auto;
+  max-width: 100%;
+  background: #ffffff;
+  border: 1px solid rgba(148, 163, 184, 0.5);
+}

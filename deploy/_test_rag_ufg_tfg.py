@@ -8,7 +8,7 @@ import sys
 import urllib.error
 import urllib.request
 
-API = os.environ.get("PODBOR_API", "http://127.0.0.1:10112/api")
+API = os.environ.get("PODBOR_API", "http://127.0.0.1:8002/api")
 QUESTION = "Под какие диапазоны давления существуют серия расходомеров UFG и TFG?"
 
 

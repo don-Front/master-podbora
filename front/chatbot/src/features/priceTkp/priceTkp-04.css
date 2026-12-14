@@ -1,0 +1,31 @@
+
+
+.chat-widget__pdf-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 150px;
+  max-width: 100%;
+  margin-top: 8px;
+}
+
+.chat-widget__pdf-preview-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 190px;
+  overflow: hidden;
+  border: 1px solid #bfdbfe;
+  border-radius: 14px;
+  background:
+    linear-gradient(135deg, transparent 0 82%, rgba(59, 130, 246, 0.18) 82%),
+    linear-gradient(180deg, #f8fafc, #dbeafe);
+  box-shadow: 0 8px 18px rgba(30, 64, 175, 0.14);
+}
+
+.chat-widget__pdf-preview-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

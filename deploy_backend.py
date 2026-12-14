@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Деплой Django-бэкенда чатбота (Daphne :10112) на рабочей машине 192.168.5.53."""
+"""Локальный перезапуск Django-бэкенда чатбота (Daphne :8002)."""
 from __future__ import annotations
 
 import json
@@ -13,9 +13,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 BACKEND_DIR = ROOT / "back" / "chatbot"
-HEALTH_URL = "http://127.0.0.1:10112/health/"
-API_BASE = "http://127.0.0.1:10112"
-PORT = 10112
+HEALTH_URL = "http://127.0.0.1:8002/health/"
+API_BASE = "http://127.0.0.1:8002"
+PORT = 8002
 
 
 def _log(msg: str) -> None:

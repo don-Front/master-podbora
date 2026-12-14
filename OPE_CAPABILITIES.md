@@ -62,7 +62,7 @@
 | Компонент | Технология | Порт/URL | Роль |
 |-----------|------------|----------|------|
 | Frontend | React 19 (CRA) | nginx `:80` / dev `:3001` | Виджет чата, слайдер оборудования, админ-панель |
-| Backend | Django 5.1 + DRF + Daphne ASGI | `:10112` (prod server), dev `:8002` | API, FSM-сценарии, RAG, файлы |
+| Backend | Django 5.1 + DRF + Daphne ASGI | локально `:8002`, на Beget за HTTPS | API, FSM-сценарии, RAG, файлы |
 | БД | **PostgreSQL** (prod) / SQLite (локальный dev) | — | Чаты, сообщения, KnowledgeDocument |
 | LLM | LM Studio (OpenAI-compatible API) | `http://192.168.5.53:1234/v1/` | RAG-ответы, извлечение спецификаций из PDF/текста |
 | RAG-индекс | FAISS + chunks.json | `back/project/data/` | Семантический + BM25 гибридный поиск |
@@ -79,10 +79,10 @@ py deploy_backend.py
 ```
 
 Скрипт `deploy_backend.py`:
-1. Останавливает Daphne на `:10112`
+1. Останавливает Daphne на `:8002`
 2. Выполняет `manage.py migrate`
 3. Запускает `back/chatbot/run_daphne.ps1`
-4. Проверяет `http://127.0.0.1:10112/health/`
+4. Проверяет `http://127.0.0.1:8002/health/`
 5. Smoke-тест: декодирование маски конкурента РГ-Т
 
 **Важно для ОПЭ:** настоящий production backend и PostgreSQL находятся на сервере. Локальный запуск — только для разработки.

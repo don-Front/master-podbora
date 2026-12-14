@@ -1,0 +1,381 @@
+
+
+/* Обращение к разработчику (оборот чата) */
+.developer-contact {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+}
+
+.developer-contact__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid #e2e8f0;
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.developer-contact__header-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.developer-contact__header-icon {
+  flex-shrink: 0;
+  color: #2563eb;
+}
+
+.developer-contact__title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.25;
+}
+
+.developer-contact__subtitle {
+  margin-top: 2px;
+  font-size: 11px;
+  color: #64748b;
+}
+
+.developer-contact__close {
+  position: relative;
+  z-index: 3;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.developer-contact__close:hover {
+  background: #e2e8f0;
+}
+
+.developer-contact__body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 16px;
+}
+
+.developer-contact__intro {
+  margin: 0 0 14px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #334155;
+}
+
+.developer-contact__field {
+  margin-bottom: 12px;
+}
+
+.developer-contact__field:last-of-type {
+  margin-bottom: 0;
+}
+
+.developer-contact__label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.developer-contact__input,
+.developer-contact__textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  background: #fff;
+  color: #0f172a;
+  font: inherit;
+  line-height: 1.45;
+  box-sizing: border-box;
+}
+
+.developer-contact__input:focus,
+.developer-contact__textarea:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.developer-contact__textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.developer-contact__error {
+  margin: 10px 0 0;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid #fecaca;
+  background: #fef2f2;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #b91c1c;
+}
+
+.developer-contact--drag-active .developer-contact__body {
+  position: relative;
+}
+
+.developer-contact__attachments {
+  position: relative;
+  margin-top: 12px;
+  padding: 10px;
+  border: 1px dashed #cbd5e1;
+  border-radius: 12px;
+  background: #f8fafc;
+}
+
+.developer-contact__attachments-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.developer-contact__attachments-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.developer-contact__attachments-hint {
+  margin-top: 2px;
+  font-size: 11px;
+  line-height: 1.35;
+  color: #64748b;
+}
+
+.developer-contact__attach-btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.developer-contact__attach-btn:hover:not(:disabled) {
+  border-color: #2563eb;
+  background: #eff6ff;
+}
+
+.developer-contact__attach-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.developer-contact__file-input {
+  display: none;
+}
+
+.developer-contact__attachment-dropzone {
+  margin-top: 10px;
+  padding: 12px 10px;
+  border-radius: 10px;
+  border: 1px dashed #dbeafe;
+  background: rgba(255, 255, 255, 0.8);
+  font-size: 11px;
+  line-height: 1.45;
+  text-align: center;
+  color: #64748b;
+}
+
+.developer-contact__attachment-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.developer-contact__attachment {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  background: #fff;
+}
+
+.developer-contact__attachment-thumb {
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.developer-contact__attachment-icon {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: #eff6ff;
+  flex-shrink: 0;
+  font-size: 18px;
+}
+
+.developer-contact__attachment-meta {
+  min-width: 0;
+  flex: 1;
+}
+
+.developer-contact__attachment-name {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #0f172a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.developer-contact__attachment-size {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  color: #64748b;
+}
+
+.developer-contact__attachment-remove {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #64748b;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.developer-contact__attachment-remove:hover:not(:disabled) {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.developer-contact__attachment-error {
+  margin: 8px 0 0;
+  font-size: 11px;
+  line-height: 1.4;
+  color: #b45309;
+}
+
+.developer-contact__drop-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  border-radius: 12px;
+  background: rgba(37, 99, 235, 0.12);
+  border: 2px dashed #2563eb;
+  font-size: 12px;
+  font-weight: 600;
+  color: #1d4ed8;
+  pointer-events: none;
+}
+
+.developer-contact__success {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid #bbf7d0;
+  background: linear-gradient(180deg, #f0fdf4 0%, #ecfdf5 100%);
+}
+
+.developer-contact__success-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #16a34a;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.developer-contact__success-text {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #14532d;
+}
+
+.developer-contact__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 16px 16px;
+  border-top: 1px solid #e2e8f0;
+  background: rgba(255, 255, 255, 0.95);
+}
+
+.developer-contact__btn {
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 14px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.developer-contact__btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.developer-contact__btn--ghost {
+  background: #f1f5f9;
+  color: #334155;
+}
+
+.developer-contact__btn--ghost:hover:not(:disabled) {
+  background: #e2e8f0;
+}
+
+.developer-contact__btn--primary {
+  margin-left: auto;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #fff;
+}
+
+.developer-contact__btn--primary:hover:not(:disabled) {
+  filter: brightness(1.03);
+}

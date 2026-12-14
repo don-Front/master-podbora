@@ -14,18 +14,14 @@ reranker:
   candidates: 40
   timeout_ms: 2500
 
-# LM Studio: адрес как на вкладке Local Server («Reachable at») + путь API /v1
-# — Сменили IP/порт? Обязательно перезапустите Daphne: get_chatbot() кэширует клиент при первом запросе.
-# — В LM Studio модель должна быть загружена в сервер (кнопка загрузки у Local Server), не только выбрана в списке.
-# Проверка с ПК, где крутится бэкенд: curl http://192.168.5.53:1234/v1/models
-# llm.model — id из ответа /v1/models или как в UI; при 400 «Model does not exist» имя не совпадает.
+# DeepSeek. Ключ только в DEEPSEEK_API_KEY, не в этом файле.
+# После смены ключа или модели перезапустите Daphne: клиент кэшируется.
 llm:
-  base_url: http://192.168.5.53:1234/v1/
-  model: yandexgpt-5-lite-8b-instruct
-  # api_key: sk-lm-xxxxxxxx:yyyyyyyyyyyyyyyyyyyy  # или env LM_STUDIO_API_KEY / LM_API_TOKEN
+  base_url: https://api.deepseek.com
+  model: deepseek-chat
   temperature: 0.2
-  max_tokens: 512
-  timeout: 90  # Таймаут запроса к LLM API в секундах
+  max_tokens: 1024
+  timeout: 90
 
 messages:
   fallback: >

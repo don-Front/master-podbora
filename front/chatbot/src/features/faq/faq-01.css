@@ -1,0 +1,12 @@
+
+
+.chat-widget__message--bot .chat-widget__bubble--faq-shell,
+.chat-widget__message--bot .chat-widget__bubble:has(.chat-widget__faq-card) {
+  display: inline-block;
+  width: auto;
+  max-width: 100%;
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}

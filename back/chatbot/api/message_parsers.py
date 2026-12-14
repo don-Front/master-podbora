@@ -2,7 +2,7 @@
 
 import json
 
-from .order_specs_helpers import safe_print_order_specs_final
+from .domain.order_specs.order_specs_helpers import safe_print_order_specs_final
 
 
 def _parse_equipment_for_price(data):

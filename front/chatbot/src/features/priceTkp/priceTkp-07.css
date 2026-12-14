@@ -1,0 +1,482 @@
+
+
+/* ——— Прайс СГ Гранд (карточка в чате) ——— */
+.grand-gas-price-block {
+  --grand-gas-btn-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  background: #ffffff;
+  border-radius: 14px;
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  box-shadow: 0 6px 22px rgba(15, 23, 42, 0.1);
+  overflow: hidden;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+.grand-gas-price-block__head {
+  padding: 14px 16px 8px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.grand-gas-price-block__drop {
+  display: block;
+  margin: 0 auto 6px;
+  font-size: 22px;
+  line-height: 1;
+  filter: hue-rotate(12deg) saturate(1.35);
+}
+
+.grand-gas-price-block__title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #0c4a6e;
+  letter-spacing: -0.02em;
+}
+
+.grand-gas-price-block__subtitle {
+  margin: 8px 0 0;
+  text-align: left;
+  font-size: 12px;
+  color: #94a3b8;
+  line-height: 1.4;
+}
+
+.grand-gas-price-block__tabs {
+  display: flex;
+  gap: 8px;
+  padding: 0 12px 10px;
+  flex-shrink: 0;
+}
+
+.grand-gas-price-block__tab {
+  flex: 1;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 8px;
+  border: 1px solid #dbeafe;
+  border-radius: var(--grand-gas-btn-radius);
+  background: #ffffff;
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.grand-gas-price-block__tab:hover {
+  border-color: #93c5fd;
+  background: #f8fafc;
+}
+
+.grand-gas-price-block__tab--active {
+  background: linear-gradient(180deg, #1e3a5f 0%, #0c4a6e 100%);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: inset 0 -3px 0 #f97316;
+}
+
+.grand-gas-price-block__tab--active:hover {
+  background: linear-gradient(180deg, #1e3a5f 0%, #0c4a6e 100%);
+}
+
+.grand-gas-price-block__tab-icon {
+  flex-shrink: 0;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.grand-gas-price-block__tab-label {
+  text-align: center;
+}
+
+.grand-gas-price-block__subtabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 12px 10px;
+  flex-shrink: 0;
+}
+
+.grand-gas-price-block__subtab {
+  flex: 1 1 140px;
+  min-width: 0;
+  padding: 8px 12px;
+  border: 1px solid #dbeafe;
+  border-radius: var(--grand-gas-btn-radius);
+  background: #ffffff;
+  color: #334155;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.grand-gas-price-block__subtab:hover {
+  border-color: #93c5fd;
+  background: #f8fafc;
+}
+
+.grand-gas-price-block__subtab--active {
+  background: linear-gradient(180deg, #1e3a5f 0%, #0c4a6e 100%);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: inset 0 -3px 0 #f97316;
+}
+
+.grand-gas-price-block__subtab--active:hover {
+  background: linear-gradient(180deg, #1e3a5f 0%, #0c4a6e 100%);
+}
+
+.grand-gas-price-block__note {
+  margin: 0;
+  padding: 0 14px 10px;
+  font-size: 11px;
+  line-height: 1.45;
+  color: #64748b;
+}
+
+/* SPI: выпадающие секции (как на master-turbo-podbor.ru) */
+.grand-gas-price-block__spi-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.grand-gas-price-block__spi-section {
+  background: #f8f9fa;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.grand-gas-price-block__spi-section:hover {
+  border-color: #c5d4e8;
+}
+
+.grand-gas-price-block__spi-section--expanded {
+  background: #fff;
+  border-color: #0d3b66;
+  box-shadow: 0 3px 12px rgba(13, 59, 102, 0.1);
+}
+
+.grand-gas-price-block__spi-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 12px 14px;
+  border: none;
+  cursor: pointer;
+  user-select: none;
+  text-align: left;
+  font: inherit;
+  background: linear-gradient(135deg, #f6f8fb 0%, #eef2f7 100%);
+  transition: background 0.25s ease;
+}
+
+.grand-gas-price-block__spi-section--expanded .grand-gas-price-block__spi-header {
+  background: linear-gradient(135deg, #f8f9ff 0%, #eef3ff 100%);
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.grand-gas-price-block__spi-header:hover {
+  background: linear-gradient(135deg, #eef3ff 0%, #e8f0fe 100%);
+}
+
+.grand-gas-price-block__spi-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: #0d3b66;
+  line-height: 1.35;
+}
+
+.grand-gas-price-block__spi-count {
+  font-size: 11px;
+  font-weight: 600;
+  color: #718096;
+  white-space: nowrap;
+}
+
+.grand-gas-price-block__spi-arrow {
+  font-size: 16px;
+  color: #cbd5e0;
+  transition: transform 0.3s ease, color 0.25s ease;
+  flex-shrink: 0;
+}
+
+.grand-gas-price-block__spi-section--expanded .grand-gas-price-block__spi-arrow {
+  transform: rotate(90deg);
+  color: #0d3b66;
+}
+
+.grand-gas-price-block__spi-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.grand-gas-price-block__spi-section--expanded .grand-gas-price-block__spi-body {
+  max-height: 1200px;
+}
+
+.grand-gas-price-block__spi-table {
+  padding: 0 0 4px;
+}
+
+.grand-gas-price-block__thead--spi {
+  grid-template-columns: minmax(0, 1fr) auto;
+  margin: 0;
+  border-radius: 0;
+}
+
+.grand-gas-price-block__thead--spi span:nth-child(2) {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.grand-gas-price-block__row--spi .grand-gas-price-block__price {
+  color: #16a34a;
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grand-gas-price-block__spi-section,
+  .grand-gas-price-block__spi-header,
+  .grand-gas-price-block__spi-arrow,
+  .grand-gas-price-block__spi-body {
+    transition: none;
+  }
+}
+
+.grand-gas-price-block__section + .grand-gas-price-block__section {
+  margin-top: 12px;
+}
+
+.grand-gas-price-block__section-title {
+  margin: 0 0 6px;
+  padding: 0 2px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #0c4a6e;
+}
+
+.grand-gas-price-block__stub {
+  padding: 48px 16px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.grand-gas-price-block__scroll {
+  flex: 1;
+  min-height: 0;
+  /* Фиксированная высота: vh внутри iframe меняется при RESIZE и зацикливал auto-height чата. */
+  max-height: 280px;
+  overflow: auto;
+  padding: 0 12px 8px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.grand-gas-price-block__status,
+.grand-gas-price-block__error {
+  padding: 20px 8px;
+  text-align: center;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.grand-gas-price-block__error {
+  color: #b91c1c;
+}
+
+.grand-gas-price-block__retry {
+  display: block;
+  margin: 12px auto 0;
+  padding: 8px 18px;
+  border: 1px solid #cbd5e1;
+  border-radius: var(--grand-gas-btn-radius);
+  background: #fff;
+  color: #0f172a;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.grand-gas-price-block__retry:hover {
+  border-color: #94a3b8;
+  background: #f8fafc;
+}
+
+.grand-gas-price-block__thead {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 10px;
+  margin-bottom: 4px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #1e3a5f 0%, #0c4a6e 100%);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.grand-gas-price-block__thead span:nth-child(3) {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.grand-gas-price-block__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.grand-gas-price-block__row {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: start;
+  padding: 8px 10px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #0f172a;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+
+.grand-gas-price-block__row.grand-gas-price-block__row--spi {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+}
+
+.grand-gas-price-block__row.grand-gas-price-block__row--spi .grand-gas-price-block__name {
+  min-width: 0;
+}
+
+.grand-gas-price-block__row.grand-gas-price-block__row--alt {
+  background: #f8fafc;
+}
+
+.grand-gas-price-block__row:hover {
+  background: #e0f2fe;
+}
+
+.grand-gas-price-block__row--selected {
+  background: #e0f2fe;
+  box-shadow: inset 0 0 0 1px rgba(14, 116, 144, 0.22);
+}
+
+.grand-gas-price-block__row:focus-visible {
+  outline: 2px solid rgba(14, 116, 144, 0.45);
+  outline-offset: -2px;
+}
+
+.grand-gas-price-block__num {
+  color: #64748b;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.grand-gas-price-block__name {
+  min-width: 0;
+  word-break: break-word;
+}
+
+.grand-gas-price-block__price-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  min-width: 74px;
+}
+
+.grand-gas-price-block__price {
+  text-align: right;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: #15803d;
+}
+
+.grand-gas-price-block__rub {
+  color: #16a34a;
+  font-weight: 700;
+}
+
+.grand-gas-price-block__counter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px;
+  border: 1px solid rgba(14, 116, 144, 0.22);
+  border-radius: var(--grand-gas-btn-radius);
+  background: #ffffff;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+}
+
+.grand-gas-price-block__counter-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: none;
+  border-radius: 50%;
+  background: #0c4a6e;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.grand-gas-price-block__counter-btn:hover {
+  background: #075985;
+}
+
+.grand-gas-price-block__counter-value {
+  min-width: 18px;
+  text-align: center;
+  color: #0f172a;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.grand-gas-price-block__cta {
+  flex-shrink: 0;
+  margin: 0;
+  padding: 12px 14px;
+  border: none;
+  border-top: 1px solid rgba(226, 232, 240, 0.95);
+  border-radius: 0;
+  background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: none;
+  transition: filter 0.15s ease;
+}
+
+.grand-gas-price-block__cta:hover {
+  filter: brightness(1.03);
+}

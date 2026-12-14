@@ -1,0 +1,15 @@
+
+
+.chat-widget__tz-download-anchor .chat-widget__pdf-download {
+  pointer-events: none;
+  border: none;
+  background: rgba(15, 23, 42, 0.9);
+}
+
+.chat-widget__tz-download-anchor .chat-widget__pdf-preview-box {
+  cursor: pointer;
+}
+
+.chat-widget__tz-download-anchor .chat-widget__pdf-label {
+  cursor: pointer;
+}

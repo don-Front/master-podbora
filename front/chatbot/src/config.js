@@ -7,30 +7,9 @@
 const PODBOR_API_ORIGIN = 'https://master-turbo-podbor.ru';
 const DEFAULT_DJANGO_API = 'http://127.0.0.1:8002/api';
 
-function podborApiUrl(path = '') {
+export function podborApi(path = '') {
   const cleanPath = String(path || '').replace(/^\/+/, '');
   return `${PODBOR_API_ORIGIN}/api${cleanPath ? `/${cleanPath}` : ''}`;
-}
-
-function sameOriginApiUrl(path = '') {
-  const cleanPath = String(path || '').replace(/^\/+/, '');
-  const suffix = cleanPath ? `/${cleanPath}` : '';
-  if (typeof window !== 'undefined' && window.location?.origin) {
-    return `${window.location.origin.replace(/\/+$/, '')}/api${suffix}`;
-  }
-  return `${DEFAULT_DJANGO_API}${suffix}`;
-}
-
-function apiUrlPointsToCraDevServer(urlString) {
-  try {
-    const u = new URL(urlString);
-    const port = u.port;
-    const h = (u.hostname || '').toLowerCase();
-    if (h !== 'localhost' && h !== '127.0.0.1') return false;
-    return port === '3000' || port === '3001';
-  } catch {
-    return false;
-  }
 }
 
 function normalizeDjangoApiBaseUrl(urlString) {
@@ -52,34 +31,25 @@ function normalizeDjangoApiBaseUrl(urlString) {
   }
 }
 
-function isStaticDevServerPort(port) {
-  return port === '3000' || port === '3001';
+function pointsAtCraDevServer(urlString) {
+  try {
+    const u = new URL(urlString);
+    const host = (u.hostname || '').toLowerCase();
+    if (host !== 'localhost' && host !== '127.0.0.1') return false;
+    return u.port === '3000' || u.port === '3001';
+  } catch {
+    return false;
+  }
 }
 
 /**
- * CRA dev или `serve -s build` на :3000/:3001 — API не на том же порту, а на Django :8002.
- * В браузере (production bundle) без REACT_APP_API_URL иначе запросы попадают в index.html.
+ * База Django API.
+ * Dev с REACT_APP_USE_API_PROXY — `/api` (setupProxy → :8002).
+ * Иначе REACT_APP_API_URL или http://127.0.0.1:8002/api.
+ * CRA и `serve` на :3000/:3001 не ходят сами в себя: там нет Django.
+ * Прод без явного URL — тот же origin `/api`.
  */
-function resolveStaticDevServerDjangoApi() {
-  if (typeof window === 'undefined' || !window.location?.hostname) {
-    return '';
-  }
-  const port = window.location.port || '';
-  if (!isStaticDevServerPort(port)) {
-    return '';
-  }
-  const envApi = (process.env.REACT_APP_API_URL || '').trim();
-  if (envApi) {
-    return normalizeDjangoApiBaseUrl(envApi);
-  }
-  const host = window.location.hostname;
-  if (host === 'localhost' || host === '127.0.0.1') {
-    return DEFAULT_DJANGO_API;
-  }
-  return `http://${host}:8002/api`;
-}
-
-function resolveApiBaseUrl() {
+export function djangoApiBase() {
   const useDevProxy = (process.env.REACT_APP_USE_API_PROXY || '').trim() === 'true';
   if (process.env.NODE_ENV === 'development' && useDevProxy) {
     return '/api';
@@ -88,7 +58,7 @@ function resolveApiBaseUrl() {
   let raw = (process.env.REACT_APP_API_URL || '').trim();
   if (raw) {
     raw = normalizeDjangoApiBaseUrl(raw);
-    if (process.env.NODE_ENV === 'development' && apiUrlPointsToCraDevServer(raw)) {
+    if (process.env.NODE_ENV === 'development' && pointsAtCraDevServer(raw)) {
       return DEFAULT_DJANGO_API;
     }
     return raw;
@@ -97,14 +67,21 @@ function resolveApiBaseUrl() {
     return DEFAULT_DJANGO_API;
   }
 
-  const staticDevApi = resolveStaticDevServerDjangoApi();
-  if (staticDevApi) {
-    return staticDevApi;
+  if (typeof window !== 'undefined' && window.location?.hostname) {
+    const port = window.location.port || '';
+    if (port === '3000' || port === '3001') {
+      const host = window.location.hostname;
+      if (host === 'localhost' || host === '127.0.0.1') {
+        return DEFAULT_DJANGO_API;
+      }
+      return `http://${host}:8002/api`;
+    }
+    return `${window.location.origin.replace(/\/+$/, '')}/api`;
   }
-  return sameOriginApiUrl();
+  return DEFAULT_DJANGO_API;
 }
 
-export const API_BASE_URL = resolveApiBaseUrl();
+export const API_BASE_URL = djangoApiBase();
 
 export function isWidgetEmbedded() {
   try {
@@ -439,7 +416,7 @@ export const LIQUID_TZ_QUESTIONNAIRE_URL = (
  * Переопределение: REACT_APP_1C_DATA_URL.
  */
 export const ONE_C_DATA_URL = (
-  process.env.REACT_APP_1C_DATA_URL || podborApiUrl('/1c/data')
+  process.env.REACT_APP_1C_DATA_URL || podborApi('/1c/data')
 ).trim();
 
 /**
@@ -447,7 +424,7 @@ export const ONE_C_DATA_URL = (
  * Переопределение: REACT_APP_SEARCH_EQUIPMENT_URL.
  */
 export const SEARCH_EQUIPMENT_URL = (
-  process.env.REACT_APP_SEARCH_EQUIPMENT_URL || podborApiUrl('/search-equipment')
+  process.env.REACT_APP_SEARCH_EQUIPMENT_URL || podborApi('/search-equipment')
 ).trim();
 
 export function getSearchEquipmentUrl() {
@@ -456,7 +433,7 @@ export function getSearchEquipmentUrl() {
 
 /** GET подсказка по макс. расходу для диаметра и среды. */
 export const QMAX_HINT_URL = (
-  process.env.REACT_APP_QMAX_HINT_URL || podborApiUrl('qmax-hint')
+  process.env.REACT_APP_QMAX_HINT_URL || podborApi('qmax-hint')
 ).trim();
 
 export function buildQmaxHintUrl(diameter, medium) {
@@ -470,27 +447,27 @@ export function buildQmaxHintUrl(diameter, medium) {
 
 /** POST расчёта ориентировочной цены по выбранному прибору и итоговой спецификации. */
 export const ESTIMATE_PRICE_URL = (
-  process.env.REACT_APP_ESTIMATE_PRICE_URL || podborApiUrl('/estimate-price')
+  process.env.REACT_APP_ESTIMATE_PRICE_URL || podborApi('/estimate-price')
 ).trim();
 
 /** POST подбора аксессуаров для точного ТКП по выбранному прибору и итоговой спецификации. */
 export const TKP_ACCESSORIES_URL = (
-  process.env.REACT_APP_TKP_ACCESSORIES_URL || podborApiUrl('/tkp-accessories')
+  process.env.REACT_APP_TKP_ACCESSORIES_URL || podborApi('/tkp-accessories')
 ).trim();
 
 /** POST генерации PDF ТКП. */
 export const TKP_PDF_URL = (
-  process.env.REACT_APP_TKP_PDF_URL || podborApiUrl('/tkp-pdf')
+  process.env.REACT_APP_TKP_PDF_URL || podborApi('/tkp-pdf')
 ).trim();
 
 /** POST уведомления менеджеру о запросе цены (после верификации email пользователя). */
 export const SEND_PRICE_INQUIRY_URL = (
-  process.env.REACT_APP_SEND_PRICE_INQUIRY_URL || podborApiUrl('/send-price-inquiry')
+  process.env.REACT_APP_SEND_PRICE_INQUIRY_URL || podborApi('/send-price-inquiry')
 ).trim();
 
 /** POST обратной связи разработчикам из виджета подбора. */
 export const DEVELOPER_FEEDBACK_URL = (
-  process.env.REACT_APP_DEVELOPER_FEEDBACK_URL || podborApiUrl('/developer-feedback')
+  process.env.REACT_APP_DEVELOPER_FEEDBACK_URL || podborApi('/developer-feedback')
 ).trim();
 
 /** Origin сервиса 1С (fallback для картинок, если не задан Django static). */
@@ -507,7 +484,7 @@ export function getOneCApiOrigin() {
  * Дефолт держим отдельным URL, чтобы старый `REACT_APP_1C_DATA_URL` не уводил прайс на другой host.
  * Переопределение полного URL: `REACT_APP_GRAND_GAS_PRICE_URL`.
  */
-const DEFAULT_GRAND_GAS_PRICE_URL = podborApiUrl('/prices/grand-gas-meters');
+const DEFAULT_GRAND_GAS_PRICE_URL = podborApi('/prices/grand-gas-meters');
 
 export function getGrandGasMetersPriceUrl() {
   const env = (process.env.REACT_APP_GRAND_GAS_PRICE_URL || '').trim();
@@ -523,7 +500,7 @@ export function getSubmitHouseholdGasRequestUrl() {
   if (env) {
     return env.replace(/\/+$/, '');
   }
-  return podborApiUrl('/submit-household-gas-request');
+  return podborApi('/submit-household-gas-request');
 }
 
 /** POST заявки по подобранной СПУ (газ); фактический вызов из Django — для лога в консоли. */
@@ -532,7 +509,7 @@ export function getSubmitSpuApplicationUrl() {
   if (env) {
     return env.replace(/\/+$/, '');
   }
-  return podborApiUrl('/submit-spu-application');
+  return podborApi('/submit-spu-application');
 }
 
 /**

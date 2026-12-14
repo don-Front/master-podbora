@@ -5,9 +5,9 @@ from __future__ import annotations
 from django.test import SimpleTestCase, TestCase
 from rest_framework.test import APIClient
 
-from api.competitor_masks import competitor_mask_decoder
-from api.competitor_masks.analog_mapper import ANALOG_INTRO, build_analog_search_specs
-from api.competitor_masks.comparison_builder import build_competitor_comparison_card
+from api.domain.competitors import competitor_mask_decoder
+from api.domain.competitors.analog_mapper import ANALOG_INTRO, build_analog_search_specs
+from api.domain.competitors.comparison_builder import build_competitor_comparison_card
 from api.services.competitor_mask_service import apply_to_context
 from api.services.message_flow_context import MessageFlowContext
 

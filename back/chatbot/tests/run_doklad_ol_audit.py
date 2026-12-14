@@ -300,7 +300,7 @@ def _build_audit_reference_prompt(document_text: str) -> tuple[str, str]:
 
 
 def _extract_reference_specs(ocr_text: str, llm) -> tuple[dict[str, Any], str, float]:
-    from api.chatbot_core.llm_client import LLMClient
+    from adapters.llm import LLMClient
     from api.pdf_order_analysis import _parse_specs_pairs_from_llm
 
     heuristic = extract_specs_heuristic(ocr_text)

@@ -9,14 +9,14 @@ from typing import Any, Dict, Optional, Tuple
 import yaml
 
 from ..models import Chat
-from ..order_specs_helpers import (
+from ..domain.order_specs.order_specs_helpers import (
     build_order_specs_preview,
     format_specs_summary_for_user,
     list_missing_fields,
     merge_draft,
     specs_for_api_response,
 )
-from ..order_specs_text import (
+from ..domain.order_specs.order_specs_text import (
     TEXT_ORDER_SPECS_STATE,
     build_order_specs_clarify_preview,
     extract_order_specs_from_text,
@@ -24,9 +24,9 @@ from ..order_specs_text import (
     looks_like_order_specs_request,
     present_fields,
 )
-from ..chatbot_core.rag_messages import is_llm_system_error_text
+from rag.rag_messages import is_llm_system_error_text
 from ..pdf_order_analysis import run_pdf_order_pipeline
-from ..search_equipment import build_search_equipment_params
+from ..domain.equipment.search_params import build_search_equipment_params
 
 logger = logging.getLogger(__name__)
 
@@ -57,7 +57,7 @@ class OrderSpecsService:
     def llm(self):
         """LLM-клиент для извлечения JSON (lazy init, без загрузки RAG)."""
         if self._llm is None:
-            from ..chatbot_core.llm_client import LLMClient
+            from adapters.llm import LLMClient
 
             with open(_resolve_config_path(), "r", encoding="utf-8") as f:
                 config = yaml.safe_load(f) or {}
@@ -106,7 +106,7 @@ class OrderSpecsService:
 
     def transition_to_confirm(self, chat: Chat, draft: Dict[str, Any], *, print_final: bool = True) -> dict:
         """Сохранить черновик и вернуть payload для шага order_specs_confirm."""
-        from ..order_specs_helpers import safe_print_order_specs_final
+        from ..domain.order_specs.order_specs_helpers import safe_print_order_specs_final
 
         d = merge_draft(draft)
         if print_final:

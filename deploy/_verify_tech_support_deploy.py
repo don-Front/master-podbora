@@ -4,7 +4,7 @@ import json
 import sys
 import urllib.request
 
-BASE = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:10112"
+BASE = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8002"
 
 
 def req(method, path, data=None):

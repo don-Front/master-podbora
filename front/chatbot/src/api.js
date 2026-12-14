@@ -118,7 +118,7 @@ export const createMessage = (chatId, data, image = null, pdf = null) => {
     });
   }
 
-  return api.post(`/chats/${chatId}/messages/`, data, { timeout: 60000 });
+  return api.post(`/chats/${chatId}/messages/`, data, { timeout: 180000 });
 };
 
 // Hints system

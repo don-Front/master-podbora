@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from ..hints_tree import get_next_state, get_state
+from ..domain.hints.navigation import get_next_state, get_state
 from ..message_parsers import (
     _parse_gas_spu,
     _parse_household_gas_lead,
@@ -10,7 +10,7 @@ from ..message_parsers import (
     _safe_print_order_specs_final,
 )
 from ..models import Chat
-from ..order_specs_helpers import (
+from ..domain.order_specs.order_specs_helpers import (
     ORDER_SPECS_CONFIRM_HINT,
     build_order_specs_preview,
     format_prompt_for_field,
@@ -37,8 +37,8 @@ class HintFlowHandler:
         ):
             PriceFlowHandler.handle_price_hint(ctx)
         elif current_state == 'verification_installations_gas':
-            from ..gas_spu_wizard import GAS_SPU_LEAVE_REQUEST
-            from ..gas_spu_wizard import apply_hint as gas_apply_hint
+            from ..domain.gas_spu.gas_spu_wizard import GAS_SPU_LEAVE_REQUEST
+            from ..domain.gas_spu.gas_spu_wizard import apply_hint as gas_apply_hint
 
             gctx = _parse_gas_spu(data)
             sel_txt = (ctx.question or '').strip()
@@ -164,7 +164,7 @@ class HintFlowHandler:
             ctx.bot_response = next_state_data.get('bot_message') or ''
             ctx.hint_locked = True
             if ctx.next_state == 'verification_installations_gas' and current_state == 'verification_installations':
-                from ..gas_spu_wizard import entry_after_menu as gas_entry
+                from ..domain.gas_spu.gas_spu_wizard import entry_after_menu as gas_entry
 
                 gr = gas_entry()
                 ctx.gas_spu_selection = gr.ctx

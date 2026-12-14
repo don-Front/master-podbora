@@ -22,7 +22,7 @@ if _CHATBOT not in sys.path:
 
 os.environ.setdefault("DJANGO_SETTINGS_MODULE", "chatbot.settings")
 
-from api.chatbot_core.chatbot import (  # noqa: E402
+from rag.answer import (  # noqa: E402
     AdvancedChatbot,
     adjust_search_parameters,
     smart_search,

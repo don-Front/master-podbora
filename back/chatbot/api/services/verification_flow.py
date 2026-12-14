@@ -5,8 +5,8 @@ from __future__ import annotations
 import logging
 import os
 
-from ..email_service import EmailValidator
-from ..hints_tree import get_state
+from ..adapters.mail.email_service import EmailValidator
+from ..domain.hints.navigation import get_state
 from ..message_parsers import (
     LIQUID_TZ_MAX_BYTES,
     _is_liquid_tz_upload,
@@ -55,7 +55,7 @@ class VerificationFlowHandler:
         http_request = ctx.http_request
 
         if state == 'verification_installations_gas':
-            from ..gas_spu_wizard import rerender as gas_rerender
+            from ..domain.gas_spu.gas_spu_wizard import rerender as gas_rerender
 
             ctx.next_state = 'verification_installations_gas'
             ctx.hint_locked = True
@@ -204,7 +204,7 @@ class VerificationFlowHandler:
                 next_state_data = get_state(ctx.next_state)
                 contact = email if email else phone
                 try:
-                    from ..submit_household_gas import submit_household_gas_request
+                    from ..adapters.submissions.submit_household_gas import submit_household_gas_request
 
                     ctx.submit_household_gas_result = submit_household_gas_request(
                         fullname=full_name,
@@ -436,7 +436,7 @@ class VerificationFlowHandler:
                 ctx.next_state = 'verification_installations_liquid_after_tz'
                 next_state_data = get_state(ctx.next_state)
                 try:
-                    from ..submit_verification_liquid import (
+                    from ..adapters.submissions.submit_verification_liquid import (
                         resolve_liquid_tz_file_path,
                         submit_verification_liquid_request,
                     )
@@ -703,8 +703,8 @@ class VerificationFlowHandler:
                 ctx.next_state = 'verification_installations_gas_application_after_tz'
                 next_state_data = get_state(ctx.next_state)
                 try:
-                    from ..submit_spu_application import submit_spu_application_request
-                    from ..submit_verification_liquid import resolve_liquid_tz_file_path
+                    from ..adapters.submissions.submit_spu_application import submit_spu_application_request
+                    from ..adapters.submissions.submit_verification_liquid import resolve_liquid_tz_file_path
 
                     att_url = (ctx.gas_spu_application_lead.get('tz_attachment_url') or '').strip()
                     tz_path = resolve_liquid_tz_file_path(chat_id, att_url)

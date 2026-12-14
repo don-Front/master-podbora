@@ -1,0 +1,207 @@
+
+
+.tab-btn {
+  padding: 10px 20px;
+  border: none;
+  background: #e9ecef;
+  color: #495057;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.tab-btn:hover {
+  background: #dee2e6;
+}
+
+.tab-btn.active {
+  background: linear-gradient(135deg, #2196f3, #1976d2);
+  color: white;
+  box-shadow: 0 4px 12px rgba(33, 150, 243, 0.3);
+}
+
+/* Chat Day Groups */
+.chat-day-group {
+  margin-bottom: 20px;
+}
+
+.day-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #6c757d;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 8px 15px;
+  background: #f8f9fa;
+  border-radius: 6px;
+  margin-bottom: 8px;
+}
+
+.no-chats {
+  text-align: center;
+  color: #6c757d;
+  padding: 40px 20px;
+  font-style: italic;
+}
+
+/* Chat Actions */
+.chat-actions {
+  display: flex;
+  gap: 5px;
+}
+
+.unarchive-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  color: #28a745;
+  padding: 5px;
+  border-radius: 4px;
+  transition: background-color 0.2s;
+}
+
+.unarchive-btn:hover {
+  background-color: #d4edda;
+}
+
+/* Archive Badge */
+.archive-badge {
+  font-size: 10px;
+  background: #6c757d;
+  color: white;
+  padding: 2px 6px;
+  border-radius: 4px;
+  margin-left: 8px;
+}
+
+/* ==================== ИЗОБРАЖЕНИЯ В ЧАТЕ ==================== */
+
+/* Изображение в сообщении чата */
+.chat-widget__image {
+  margin-top: 8px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.chat-widget__image img {
+  max-width: 100%;
+  max-height: 200px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+.chat-widget__image img:hover {
+  opacity: 0.9;
+  transform: scale(1.02);
+}
+
+/* Превью изображения перед отправкой */
+.chat-widget__image-preview {
+  position: relative;
+  margin: 8px 12px;
+  display: inline-block;
+}
+
+.chat-widget__image-preview img {
+  max-width: 100px;
+  max-height: 80px;
+  border-radius: 8px;
+  border: 2px solid #e0e0e0;
+}
+
+.chat-widget__image-remove {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #ff4757;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, transform 0.2s;
+  box-shadow: 0 2px 6px rgba(255, 71, 87, 0.4);
+}
+
+.chat-widget__image-remove:hover {
+  background: #ff6b6b;
+  transform: scale(1.1);
+}
+
+/* Кнопка прикрепления файла */
+.chat-widget__attach-btn {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 8px;
+  opacity: 0.6;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.chat-widget__attach-btn:hover {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+/* Изображение в админ-панели */
+.message-image {
+  margin-top: 8px;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  border-radius: 8px;
+  display: block;
+  box-sizing: border-box;
+}
+
+.message-image img {
+  max-width: 100%;
+  max-height: 300px;
+  width: auto;
+  height: auto;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+  display: block;
+  object-fit: contain;
+  box-sizing: border-box;
+}
+
+.message-image img:hover {
+  transform: scale(1.01);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Для user сообщений - изображение справа */
+.message-content.user .message-image {
+  text-align: right;
+  align-self: flex-end;
+}
+
+.message-content.user .message-image img {
+  margin-left: auto;
+  max-width: min(100%, 300px);
+}
+
+/* Для bot сообщений - изображение слева */
+.message-content.bot .message-image {
+  text-align: left;
+  align-self: flex-start;
+}
+
+.message-content.bot .message-image img {
+  margin-right: auto;
+  max-width: min(100%, 300px);
+}

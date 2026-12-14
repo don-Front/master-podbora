@@ -1,0 +1,13 @@
+
+
+/* Карточка «оборудование не найдено» (no_match_analysis) */
+.chat-widget__message--equipment-no-match {
+  max-width: 100%;
+}
+
+.chat-widget__bubble--equipment-no-match {
+  max-width: min(420px, 100%);
+  padding: 14px 16px 16px;
+  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+  border: 1px solid #e2e8f0;
+}

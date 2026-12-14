@@ -7,7 +7,7 @@ import urllib.request
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-BASE = "http://127.0.0.1:10112"
+BASE = "http://127.0.0.1:8002"
 MASKS = [
     ("ktm_700", "КТМ700 РУС 2P01DN0050PN0160GB1N20NL3N01AC1"),
     ("ktm_rumass", "КТМ РуМАСС050-0-0-386-00-25-1-1"),

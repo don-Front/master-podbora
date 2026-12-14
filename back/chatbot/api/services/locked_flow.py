@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from ..hints_tree import get_state
+from ..domain.hints.navigation import get_state
 from .message_flow_context import MessageFlowContext
 from .order_specs_flow import OrderSpecsFlowHandler
 from .price_flow import PriceFlowHandler

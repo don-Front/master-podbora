@@ -1,0 +1,14 @@
+
+
+/* Подбор оборудования (ответ /api/1c/data) */
+.chat-widget__equipment {
+  max-width: 100%;
+}
+
+.chat-widget__equipment-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}

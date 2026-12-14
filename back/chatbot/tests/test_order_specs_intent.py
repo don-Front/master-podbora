@@ -2,13 +2,13 @@
 
 from django.test import SimpleTestCase
 
-from api.order_specs_helpers import (
+from api.domain.order_specs.order_specs_helpers import (
     build_order_specs_review_rows,
     list_missing_fields,
     merge_draft,
     parse_field_value,
 )
-from api.order_specs_text import looks_like_order_specs_request
+from api.domain.order_specs.order_specs_text import looks_like_order_specs_request
 from api.pdf_order_analysis import extract_specs_heuristic
 
 
@@ -133,14 +133,14 @@ class OrderSpecsTemperatureDefaultsTest(SimpleTestCase):
         self.assertNotIn("temperature_unit", missing)
 
     def test_liquid_default_working_medium_max_is_60(self):
-        from api.order_specs_helpers import merge_draft
+        from api.domain.order_specs.order_specs_helpers import merge_draft
 
         draft = merge_draft({"medium": "liquid", "flowMin": 1, "flowMax": 10})
         self.assertEqual(draft["tempMediumMax"], 60)
         self.assertEqual(draft["tempAmbientMax"], 70)
 
     def test_recognized_temperatures_are_not_overwritten(self):
-        from api.order_specs_helpers import merge_draft
+        from api.domain.order_specs.order_specs_helpers import merge_draft
 
         draft = merge_draft(
             {
@@ -160,7 +160,7 @@ class OrderSpecsTemperatureDefaultsTest(SimpleTestCase):
 
 class OrderSpecsMeasurementUnitDefaultsTest(SimpleTestCase):
     def test_missing_flow_and_pressure_units_are_filled(self):
-        from api.order_specs_helpers import merge_draft, list_missing_fields
+        from api.domain.order_specs.order_specs_helpers import merge_draft, list_missing_fields
 
         draft = merge_draft(
             {
@@ -217,7 +217,7 @@ class OrderSpecsPdfHeuristicTest(SimpleTestCase):
         self.assertEqual(specs["diameter"], 300)
 
     def test_recognized_units_are_not_overwritten(self):
-        from api.order_specs_helpers import merge_draft
+        from api.domain.order_specs.order_specs_helpers import merge_draft
 
         draft = merge_draft(
             {

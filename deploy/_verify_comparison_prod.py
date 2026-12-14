@@ -7,7 +7,7 @@ import urllib.request
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-BASE = "http://127.0.0.1:10112/api"
+BASE = "http://127.0.0.1:8002/api"
 MASKS = [
     ("irvis_ultra", "ИРВИС-Ультра-Пп-16-DN200-100-ГОТ"),
     ("ktm_600", "КТМ600 РУС 2P01DN100PN0160L0300GB1N-М1-DC5"),

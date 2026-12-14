@@ -6,8 +6,8 @@ import logging
 import os
 from typing import Any, Dict, Optional, Tuple
 
-from ..chatbot_core import AdvancedChatbot
-from ..chatbot_core.product_detector import (
+from rag.answer import AdvancedChatbot
+from rag.product_detector import (
     TROUBLESHOOTING_EQUIPMENT_CLARIFY,
     VERIFICATION_EQUIPMENT_CLARIFY,
     VERIFICATION_EQUIPMENT_NOT_FOUND,

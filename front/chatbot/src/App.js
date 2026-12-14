@@ -1,17 +1,9 @@
-import { useEffect, useLayoutEffect } from 'react';
+import { useLayoutEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import { Header } from './components/Header';
-import { AdminPanel } from './components/AdminPanel';
-import { ChatWidget } from './components/ChatWidget';
+import { AdminPage } from './pages/AdminPage';
+import { WidgetPage } from './pages/WidgetPage';
 import './App.css';
-
-function WidgetPage() {
-  return (
-    <main className="widget-page" aria-label="Чат-виджет Turbo-don">
-      <ChatWidget />
-    </main>
-  );
-}
+import './cssOrder';
 
 function App() {
   const basename = (process.env.PUBLIC_URL || '').replace(/\/$/, '') || undefined;
@@ -31,15 +23,7 @@ function App() {
       <div className="App">
         <Routes>
           <Route path="/" element={<WidgetPage />} />
-          <Route
-            path="/admin"
-            element={(
-              <>
-                <Header />
-                <AdminPanel />
-              </>
-            )}
-          />
+          <Route path="/admin" element={<AdminPage />} />
         </Routes>
       </div>
     </Router>

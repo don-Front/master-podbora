@@ -66,7 +66,7 @@ def main() -> int:
         run(client, "hostname")
         run(
             client,
-            "ss -lntp 2>/dev/null | grep 10112 || netstat -lntp 2>/dev/null | grep 10112 || true",
+            "ss -lntp 2>/dev/null | grep 8002 || netstat -lntp 2>/dev/null | grep 8002 || true",
         )
         run(
             client,

@@ -6,8 +6,8 @@ import logging
 
 from django.conf import settings
 
-from ..email_service import EmailValidator
-from ..hints_tree import get_state
+from ..adapters.mail.email_service import EmailValidator
+from ..domain.hints.navigation import get_state
 from ..message_parsers import _parse_equipment_for_price, _parse_order_specs_for_price
 from ..models import Chat
 from ..verification_client import send_verification_code, verify_code as verify_email_code

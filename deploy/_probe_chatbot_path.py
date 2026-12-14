@@ -11,7 +11,7 @@ HOST = os.environ.get("DEPLOY_HOST", "193.105.37.142")
 
 CMDS = [
     "hostname",
-    "ss -lntp 2>/dev/null | grep 10112 || true",
+    "ss -lntp 2>/dev/null | grep 8002 || true",
     "ps aux | grep daphne | grep -v grep | head -10",
     "find /opt /root /home /var -maxdepth 8 -path '*/chatbot/manage.py' 2>/dev/null | head -10",
     "find /opt /root /home /var -maxdepth 8 -name run_daphne.ps1 2>/dev/null | head -5",

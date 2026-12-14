@@ -11,7 +11,7 @@ HOST = "80.78.245.56"
 REMOTE_DIR = "/opt/turbo-podbor"
 LOCAL_DIR = Path(__file__).resolve().parent
 LOCAL_STORE = LOCAL_DIR / "verification_codes_store.py"
-LOCAL_MAIN = LOCAL_DIR / "_main_from_vps.py"
+LOCAL_MAIN = LOCAL_DIR / "archive" / "_main_from_vps.py"
 
 
 def patch_main(text: str) -> str:

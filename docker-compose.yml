@@ -7,16 +7,16 @@ services:
     restart: unless-stopped
     environment:
       DJANGO_DEBUG: "0"
-      DJANGO_ALLOWED_HOSTS: "localhost,127.0.0.1,193.105.37.142,192.168.5.53,master-turbo-podbor.ru,www.master-turbo-podbor.ru"
-      DJANGO_CORS_ALLOWED_ORIGINS: "http://master-turbo-podbor.ru,https://master-turbo-podbor.ru,http://193.105.37.142:10111,http://193.105.37.142:10112,http://192.168.5.53:10111,http://192.168.5.53:10112"
-      DJANGO_CSRF_TRUSTED_ORIGINS: "http://master-turbo-podbor.ru,https://master-turbo-podbor.ru,http://193.105.37.142:10111,http://193.105.37.142:10112,http://192.168.5.53:10111,http://192.168.5.53:10112"
+      DJANGO_ALLOWED_HOSTS: "localhost,127.0.0.1,master-turbo-podbor.ru,www.master-turbo-podbor.ru"
+      DJANGO_CORS_ALLOWED_ORIGINS: "http://master-turbo-podbor.ru,https://master-turbo-podbor.ru"
+      DJANGO_CSRF_TRUSTED_ORIGINS: "http://master-turbo-podbor.ru,https://master-turbo-podbor.ru"
       ORDER_SPECS_SKIP_OCR_WARMUP: "1"
       VERIFICATION_SERVICE_ORIGIN: "http://master-turbo-podbor.ru"
       SUBMIT_HOUSEHOLD_GAS_URL: "http://master-turbo-podbor.ru/api/submit-household-gas-request"
       SUBMIT_SPU_APPLICATION_URL: "http://master-turbo-podbor.ru/api/submit-spu-application"
       SPU_CARD_API_URL: "http://master-turbo-podbor.ru/api/spu/card"
     ports:
-      - "10112:8002"
+      - "8002:8002"
     expose:
       - "8002"
     volumes:
@@ -42,7 +42,7 @@ services:
     container_name: master-podbora-web
     restart: unless-stopped
     ports:
-      - "10111:80"
+      - "80:80"
     depends_on:
       - chatbot-backend
     networks:

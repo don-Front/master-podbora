@@ -27,7 +27,7 @@ if _CHATBOT_DIR not in sys.path:
 
 os.environ.setdefault("DJANGO_SETTINGS_MODULE", "chatbot.settings")
 
-from api.chatbot_core.chatbot import AdvancedChatbot  # noqa: E402
+from rag.answer import AdvancedChatbot  # noqa: E402
 
 _CONFIG_PATH = os.path.normpath(
     os.path.join(_CHATBOT_DIR, "..", "project", "config.yaml")

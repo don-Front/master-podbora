@@ -5,8 +5,8 @@ from __future__ import annotations
 from django.test import SimpleTestCase, TestCase
 from rest_framework.test import APIClient
 
-from api.competitor_masks import competitor_mask_decoder
-from api.competitor_masks.service import format_decode_response
+from api.domain.competitors import competitor_mask_decoder
+from api.domain.competitors.service import format_decode_response
 from api.services.competitor_mask_service import apply_to_context
 from api.services.message_flow_context import MessageFlowContext
 

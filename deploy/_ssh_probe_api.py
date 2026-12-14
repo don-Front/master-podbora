@@ -44,12 +44,12 @@ def main() -> int:
         run(
             client,
             "curl -s -o /dev/null -w 'hints:%{http_code}\\n' "
-            "'http://127.0.0.1:10112/api/hints/?state=start'",
+            "'http://127.0.0.1:8002/api/hints/?state=start'",
         )
         run(
             client,
             "curl -s -o /tmp/create.html -w 'create:%{http_code}\\n' "
-            "-X POST 'http://127.0.0.1:10112/api/chats/' "
+            "-X POST 'http://127.0.0.1:8002/api/chats/' "
             "-H 'Content-Type: application/json' -d '{\"title\":\"diag\"}'",
         )
         run(

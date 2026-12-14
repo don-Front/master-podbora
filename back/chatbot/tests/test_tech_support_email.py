@@ -33,8 +33,8 @@ class TechSupportFeedbackTests(TestCase):
             format="json",
         )
 
-    @patch("api.email_service.record_support_request")
-    @patch("api.views.EmailSender.send_tech_support_notification")
+    @patch("api.adapters.mail.email_service.record_support_request")
+    @patch("api.services.message_application.EmailSender.send_tech_support_notification")
     def test_tech_support_final_sends_operator_email(self, mock_send, mock_analytics):
         mock_send.return_value = (True, "")
 
@@ -61,8 +61,8 @@ class TechSupportFeedbackTests(TestCase):
         mock_send.assert_called_once()
         self.assertEqual(mock_send.call_args.kwargs["chat_id"], self.chat_id)
 
-    @patch("api.views.EmailSender.send_chat_notification")
-    @patch("api.views.EmailSender.send_tech_support_notification")
+    @patch("api.services.message_application.EmailSender.send_chat_notification")
+    @patch("api.services.message_application.EmailSender.send_tech_support_notification")
     def test_order_final_does_not_send_chat_email(self, mock_tech, mock_chat):
         mock_tech.return_value = (True, "")
 
@@ -99,11 +99,11 @@ class TechSupportFeedbackTests(TestCase):
 
         mock_chat.assert_not_called()
 
-    @patch("api.email_service.record_support_request")
+    @patch("api.adapters.mail.email_service.record_support_request")
     def test_analytics_called_after_successful_email(self, mock_analytics):
         mock_analytics.return_value = (True, "")
 
-        from api.email_service import EmailSender
+        from api.adapters.mail.email_service import EmailSender
 
         with patch.object(EmailSender, "_create_smtp_connection") as mock_smtp:
             mock_server = mock_smtp.return_value.__enter__.return_value

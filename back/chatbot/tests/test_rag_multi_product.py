@@ -8,14 +8,14 @@ from unittest.mock import patch
 
 from django.test import SimpleTestCase
 
-from api.chatbot_core.chatbot import AdvancedChatbot, smart_search, adjust_search_parameters
-from api.chatbot_core.product_detector import ProductDetector
-from api.chatbot_core.rag_sources import (
+from rag.answer import AdvancedChatbot, smart_search, adjust_search_parameters
+from rag.product_detector import ProductDetector
+from rag.rag_sources import (
     build_rag_sources,
     filter_source_chunks,
     strip_inline_citations,
 )
-from api.chatbot_core.product_detector import (
+from rag.product_detector import (
     looks_like_equipment_clarification_reply,
     merge_troubleshooting_followup,
     merge_verification_followup,
@@ -23,7 +23,7 @@ from api.chatbot_core.product_detector import (
     needs_verification_equipment_clarification,
     resolve_catalog_equipment,
 )
-from api.chatbot_core.query_rewrite import rewrite_rag_question
+from rag.query_rewrite import rewrite_rag_question
 
 _BACK_ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), "..", ".."))
 _PROJECT_DIR = os.path.join(_BACK_ROOT, "project")
@@ -315,7 +315,7 @@ class RagMultiProductTest(unittest.TestCase):
                 "**Turbo Flow TFG:** исполнения A–E до 32 МПа."
             )
 
-        with patch("api.chatbot_core.chatbot.smart_search", return_value=[ufg_chunk, tfg_chunk]):
+        with patch("rag.answer.smart_search", return_value=[ufg_chunk, tfg_chunk]):
             bot.llm.generate = fake_generate
             answer = bot.generate_response(UFG_TFG_QUESTION)
 

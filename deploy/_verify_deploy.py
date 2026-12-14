@@ -17,10 +17,6 @@ CMDS = [
     "https://master-turbo-podbor.ru/podbor-api/api/faq-attachments/repair-memo/",
     "curl -s https://master-turbo-podbor.ru/podbor-chat/index.html | "
     "grep -o 'main\\.[a-f0-9]*\\.js' | head -1",
-    "curl -s -o /dev/null -w 'remote_sc:%{http_code}\\n' "
-    "http://193.105.37.142:10112/api/service-centers/",
-    "curl -s -o /dev/null -w 'remote_ui:%{http_code}\\n' "
-    "http://193.105.37.142:10111/index.html",
 ]
 
 

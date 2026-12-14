@@ -18,12 +18,12 @@ from unittest.mock import patch
 
 from django.test import TestCase
 
-from api.chatbot_core.chatbot import (
+from rag.answer import (
     AdvancedChatbot,
     adjust_search_parameters,
     smart_search,
 )
-from api.chatbot_core.llm_client import LLMClient
+from adapters.llm import LLMClient
 
 # --- пути к KB ---
 
@@ -123,7 +123,7 @@ class RagPipelineIntegrationTests(TestCase):
         self.assertTrue(has_accuracy, "В топе нет класса точности 0,1%")
 
     @patch.object(AdvancedChatbot, "is_greeting", return_value=False)
-    @patch("api.chatbot_core.chatbot.smart_search")
+    @patch("rag.answer.smart_search")
     def test_oil_flowmeter_answer_has_model_and_citation(self, mock_search, _mock_greeting):
         """Ответ содержит рекомендацию модели и ссылку на источник."""
         cfm_chunk = next(
@@ -151,7 +151,7 @@ class RagPipelineIntegrationTests(TestCase):
         self.assertGreaterEqual(len(self.bot.last_rag_sources), 1)
 
     @patch.object(AdvancedChatbot, "is_greeting", return_value=False)
-    @patch("api.chatbot_core.chatbot.smart_search")
+    @patch("rag.answer.smart_search")
     def test_gost_humidity_answer_contains_gost_number(self, mock_search, _mock_greeting):
         """При наличии чанка ГОСТ 2939-63 ответ содержит номер стандарта."""
         mock_search.return_value = [GOST_2939_CHUNK]
